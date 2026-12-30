@@ -34,7 +34,7 @@
 
   // Irrgarten mit drei Ausgängen, von denen nur einer erreichbar ist
   const irrgarten = (z, ziel, orte, stufe) => {
-      const nx = [11, 15, 20][stufe], ny = [7, 10, 13][stufe], gr = Math.min(120 / nx, 68 / ny), x0 = (120 - nx * gr) / 2, y0 = 6, id = (x, y) => y * nx + x, offen = new Set(), k = (a, b) => a < b ? a + '-' + b : b + '-' + a, da = new Set(), st = [[z.z(0, nx - 1), 0]]; const ein = st[0][0]; da.add(id(ein, 0));
+      const nx = [11, 15, 20, 24][stufe], ny = [7, 10, 13, 15][stufe], gr = Math.min(120 / nx, 68 / ny), x0 = (120 - nx * gr) / 2, y0 = 6, id = (x, y) => y * nx + x, offen = new Set(), k = (a, b) => a < b ? a + '-' + b : b + '-' + a, da = new Set(), st = [[z.z(0, nx - 1), 0]]; const ein = st[0][0]; da.add(id(ein, 0));
       while (st.length) { const [x, y] = st[z() < .82 ? st.length - 1 : z.z(0, st.length - 1)], w = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [x + a, y + b]).filter(([a, b]) => a >= 0 && b >= 0 && a < nx && b < ny && !da.has(id(a, b))); if (!w.length) { st.splice(st.findIndex(q => q[0] === x && q[1] === y), 1); continue; } const [a, b] = z.aus(w); offen.add(k(id(x, y), id(a, b))); da.add(id(a, b)); st.push([a, b]); }
       const weg = zu => { const v = new Map([[id(ein, 0), -1]]), q = [id(ein, 0)]; while (q.length) { const a = q.shift(); if (a === zu) { const r = []; for (let c = a; c !== -1; c = v.get(c)) r.unshift(c); return r; } const x = a % nx, y = Math.floor(a / nx); for (const [b, c] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) if (b >= 0 && c >= 0 && b < nx && c < ny && offen.has(k(a, id(b, c))) && !v.has(id(b, c))) { v.set(id(b, c), a); q.push(id(b, c)); } } return null; };
       const P = z.misch([ziel, ...andere(ziel, orte, z, 2)]), aus = [Math.floor(nx * .14), Math.floor(nx / 2), Math.ceil(nx * .86) - 1], zi = P.findIndex(o => o.id === ziel.id), gut = weg(id(aus[zi], ny - 1)), gs = new Set(gut);
@@ -59,7 +59,7 @@
       P.forEach((o, i) => { s += feld(xs[i] - 13, 70, 26, 26, '#fff', .7) + bild(o.id, xs[i] - 11, 72, 22); });
       return { svg: s, pruef: () => P[perm[start]].id === ziel.id };
     },
-    labyrinth(...a) { for (let i = 0; i < 60; i++) { const r = irrgarten(...a); if (r.pruef() && r.loesung.length > [14, 24, 40][a[3]]) return r; } return null; },
+    labyrinth(...a) { for (let i = 0; i < 60; i++) { const r = irrgarten(...a); if (r.pruef() && r.loesung.length > [14, 24, 40, 52][a[3]]) return r; } return null; },
     zaehlen(z, ziel, orte, stufe, motive) {
       const M = z.misch(motive).slice(0, 3), n = z.z(4, 8), z2 = z.z(3, 5), z3 = 18 - n - z2, l = z.misch([...Array(n).fill(M[0]), ...Array(z2).fill(M[1]), ...Array(z3).fill(M[2])]); let s = feld(0, 0, 120, 58, '#fff', .7);
       l.forEach((m, i) => { const x = i % 6, y = Math.floor(i / 6); s += bild(m, 3.5 + x * 19.4 + z() * 3, 2 + y * 18.6 + z() * 2, 14.5, { dreh: z.z(-18, 18) }); });
@@ -197,6 +197,26 @@
       const k = kaesten(ziel.wort, 39, 13, (c, x, y, br) => winker(c, x, y + .3, Math.min(11.500, br * .95)));
       return { svg: s + k.svg, pruef: () => [...eng(ziel.wort)].every(c => v.includes(c)) && new Set(Object.values(FLAGGE).map(q => q.slice().sort().join())).size === 26 };
     },
+    // ---------- mit Lupe
+    lupe(z, ziel, orte, stufe) {
+      if (stufe < 2) { const wo = z.z(0, 5); let s = ''; for (let k = 0; k < 6; k++) { const cx = 20 + (k % 3) * 40, cy = 24 + Math.floor(k / 3) * 49.500, P = [], tx = cx + (z() - .5) * 18, ty = cy + (z() - .5) * 18; s += `<circle cx="${cx}" cy="${cy}" r="18.500" fill="#fff" stroke="${S}" stroke-width=".9"/>`; for (let v = 0; v < 900 && P.length < 74; v++) { const w = z() * 6.283, r = Math.sqrt(z()) * 16.500, x = cx + r * Math.cos(w), y = cy + r * Math.sin(w), g = .5 + z() * .8; if (P.some(q => Math.hypot(q[0] - x, q[1] - y) < q[2] + g + .5) || (k === wo && Math.hypot(tx - x, ty - y) < 4.400 + g)) continue; P.push([x, y, g]); s += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${g.toFixed(2)}" fill="${z() < .3 ? G : S}"/>`; } if (k === wo) s += bild(ziel.id, tx - 2.800, ty - 2.800, 5.600); } return { svg: s, pruef: () => (s.match(/<g /g) || []).length >= 1 && wo < 6 }; }
+      const t = marken(ziel.wo).join('').replace(/·/g, ' '), gr = 1.500, eine = t + '   ', n = Math.max(2, Math.floor(108 / (lauf(eine) * gr))), wo = z.z(0, 2), M = z.misch(orte).slice(0, 6); let s = feld(0, 0, 120, 98, '#fff', .7);
+      for (let k = 0; k < 3; k++) { const y = 17 + k * 32; s += bild('lupe', 4, y - 10, 12) + bild('lupe', 104, y - 10, 12, { dreh: 90 }); if (k === wo) { const w = lauf(eine) * gr, x0 = 60 - (Math.min(n, Math.floor(84 / w)) || 1) * w / 2; for (let i = 0; i < (Math.min(n, Math.floor(84 / w)) || 1); i++) s += txt(x0 + i * w, y + gr * .36, t, gr, { a: 'start', fett: 1 }); } else { let x = 18; while (x < 101) { const n = z.z(2, 9); for (let i = 0; i < n && x < 101; i++) { const v = z.z(0, 3), h = gr * .7, y1 = y - h / 2; s += v === 0 ? `<path d="M${x.toFixed(2)} ${(y1 + h).toFixed(2)}V${y1.toFixed(2)}M${(x + .55).toFixed(2)} ${(y1 + h).toFixed(2)}V${y1.toFixed(2)}" stroke="${S}" stroke-width=".22" fill="none"/>` : v === 1 ? `<path d="M${x.toFixed(2)} ${(y1 + .1).toFixed(2)}H${(x + .7).toFixed(2)}M${x.toFixed(2)} ${(y1 + h - .1).toFixed(2)}H${(x + .7).toFixed(2)}" stroke="${S}" stroke-width=".22" fill="none"/>` : v === 2 ? `<path d="M${x.toFixed(2)} ${(y1 + h).toFixed(2)}L${(x + .6).toFixed(2)} ${y1.toFixed(2)}" stroke="${S}" stroke-width=".24" fill="none"/>` : `<path d="M${(x + .3).toFixed(2)} ${(y1 + h).toFixed(2)}V${y1.toFixed(2)}" stroke="${S}" stroke-width=".26" fill="none"/>`; x += v === 3 ? .75 : 1.02; } x += .8; } } }
+      return { svg: s, pruef: () => t.replace(/[ ’]/g, '') === eng(ziel.wo) && lauf(t) * gr < 84 };
+    },
+    // ---------- ab 12
+    binaer(z, ziel) {
+      const w = [...eng(ziel.wort)], zeil = Math.max(4, Math.ceil(w.length / 2)), hz = Math.min(9.500, 58 / zeil), W5 = [16, 8, 4, 2, 1]; let s = '', gut = true;
+      for (let k = 0; k < 2; k++) { const x0 = 2 + k * 60; if (!w[k * zeil]) continue; W5.forEach((q, i) => { s += feld(x0 + i * 8.600 + .3, 0, 8, 6.800, G, .4) + txt(x0 + i * 8.600 + 4.300, 5, q, 4.400, { fett: 1 }); }); for (let i = 0; i < zeil; i++) { const c = w[k * zeil + i]; if (!c) break; const v = ABC.indexOf(c) + 1, y = 8.500 + i * hz; let sum = 0; W5.forEach((q, j) => { const an = !!(v & q); if (an) sum += q; s += `<circle cx="${(x0 + j * 8.600 + 4.300).toFixed(2)}" cy="${(y + hz / 2).toFixed(2)}" r="${Math.min(3.100, hz * .38).toFixed(2)}" fill="${an ? S : '#fff'}" stroke="${S}" stroke-width=".6"/>`; }); if (sum !== v) gut = false; s += feld(x0 + 46, y + .5, hz - 1, hz - 1, '#fff', .55); } }
+      const b = 120 / 13; for (let r = 0; r < 2; r++) for (let i = 0; i < 13; i++) { const q = r * 13 + i, x = i * b, y = 70 + r * 14.500; s += feld(x + .3, y, b - .6, 13.300, '#fff', .4) + feld(x + .3, y, b - .6, 6, '#fff1b8', .4) + txt(x + b / 2, y + 4.600, q + 1, 4, { fett: 1 }) + txt(x + b / 2, y + 11.600, ABC[q], 5, { fett: 1 }); }
+      return { svg: s, pruef: () => gut && 8.500 + zeil * hz <= 68.500 };
+    },
+    tasten(z, ziel) {
+      const TA = ['', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'], zu = c => { const i = TA.findIndex(q => q.includes(c)); return [i + 1, TA[i].indexOf(c) + 1]; }; let s = '';
+      TA.forEach((q, i) => { const x = 21 + (i % 3) * 26.500, y = Math.floor(i / 3) * 15.500; s += feld(x, y, 25, 14, i ? '#fff' : '#e9e6da', .7) + txt(x + 6, y + 9.900, i + 1, 8, { dela: 1 }) + txt(x + 17, y + 9, q, 4.600, { fett: 1 }); });
+      const k = kaesten(ziel.wort, 51, 12, (c, x, y, br) => { const [t, n] = zu(c), g = Math.min(1, br / 12); let q = txt(x, y + .6, t, 7.500 * g, { dela: 1 }); for (let i = 0; i < n; i++) q += `<circle cx="${(x + (i - (n - 1) / 2) * 2.500 * g).toFixed(2)}" cy="${(y + 3.700).toFixed(2)}" r="${(.85 * g).toFixed(2)}" fill="${S}"/>`; return q; });
+      return { svg: s + k.svg, pruef: () => [...eng(ziel.wort)].every(c => { const [t, n] = zu(c); return TA[t - 1][n - 1] === c; }) };
+    },
     logik(z, ziel, orte, stufe, motive, T) {
       const w = o => eng(o.wort);
       for (let v = 0; v < 300; v++) {
@@ -211,7 +231,7 @@
       return null;
     }
   };
-  // Welche Rätsel zu welchem Alter gehören. Stufe 0 = 5 bis 6, 1 = 7 bis 8, 2 = 9 bis 11 Jahre
-  HQ.PLAN = [['wege', 'zaehlen', 'labyrinth', 'einzel', 'schatten', 'reihe', 'gross', 'pfeile'], ['geheim', 'gitter', 'labyrinth', 'salat', 'rechnen', 'spiegel', 'abc', 'pfeile', 'schnecke', 'streifen'], ['caesar', 'gitter', 'koordinaten', 'logik', 'morse', 'labyrinth', 'rechnen', 'geheim', 'winkel', 'flaggen', 'schnecke', 'streifen']];
+  // Welche Rätsel zu welchem Alter gehören. Stufe 0 = 5 bis 6, 1 = 7 bis 8, 2 = 9 bis 11, 3 = 12 bis 15 Jahre. Spiegel, Lupe und Streifen kommen nur mit dem passenden Gegenstand
+  HQ.PLAN = [['wege', 'zaehlen', 'labyrinth', 'einzel', 'schatten', 'reihe', 'gross', 'pfeile'], ['geheim', 'gitter', 'labyrinth', 'salat', 'rechnen', 'abc', 'pfeile', 'schnecke', 'schatten'], ['caesar', 'gitter', 'koordinaten', 'logik', 'morse', 'labyrinth', 'rechnen', 'geheim', 'winkel', 'flaggen', 'schnecke', 'tasten'], ['caesar', 'binaer', 'tasten', 'logik', 'morse', 'winkel', 'flaggen', 'gitter', 'labyrinth', 'schnecke', 'koordinaten']];
   HQ.R = R; HQ.zufall = zufall; HQ.eng = eng; HQ.esc = esc; HQ.txt = txt; HQ.feld = feld; HQ.RB = BR; HQ.RH = HO;
 })(typeof window !== 'undefined' ? window : globalThis);

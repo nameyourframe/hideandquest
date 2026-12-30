@@ -1,50 +1,53 @@
 # HideAndQuest
 
-> Make your own treasure hunt for children aged 5 to 11: choose theme, age, length and your own hiding places, then print the puzzles as a PDF. Free preview.
+> Design your own treasure hunt for children and teens aged 5 to 15: enter their age, your hiding places and your own objects, and print matching riddles as a PDF. Free preview.
 
-- Choose an adventure: Pirates, detectives, space, jungle, dinosaurs, knights, unicorns, ghosts or Easter, for children aged 5 to 11.
-- Tap your hiding places: Sofa, shoe rack, sandbox: every puzzle leads to a place you really have at home.
-- Print and hide: The guide shows which card goes where. All you need is scissors and pens.
+- Choose age and adventure: Nine adventures at four age levels. Title, story and riddles suit the age.
+- Enter hiding places and objects: A coin in the watering can, the flashlight in the backpack: your details turn into matching riddles.
+- Print and play together: One team, one goal: everyone solves each card together, and at least one task waits outdoors.
 
 ## Prices
-- One complete set: €9.90 (Invitations, badges, guide, 5 to 9 puzzle cards, hints with answers, treasure note and certificates)
+- One complete set: €9.90 (Pictures of the hiding places, guide, hints with answers, invitations, team sheet, passes, 5 to 9 riddle cards, outdoor tasks, treasure note and certificates)
 
 Orders are not open yet. Designing and the preview are free.
 
 ## Questions
 
+### What is the goal of the game?
+Everyone plays together as one team. You solve card after card, collect the finds and discover the treasure at the end. There are no losers, and nobody is out.
+
 ### What age is the treasure hunt for?
-There are three levels with 22 kinds of puzzle. Children aged 5 to 6 solve picture puzzles without reading. At 7 to 8 there are letters and simple sums, at 9 to 11 secret codes, flag signals, coordinates and logic.
+There are four levels: 5 to 6, 7 to 8, 9 to 11 and 12 to 15. The youngest solve picture riddles without reading. From 7 there are letters and simple sums, from 9 secret codes, coordinates and logic, from 12 binary numbers and keypad codes. From 9 each adventure tells its own, more gripping story.
 
 ### How long does it take?
-You choose about 30, 45 or 60 minutes. That means 5, 7 or 9 cards. How long it really takes depends on the children.
+We count the time per card: reading, solving and searching take about two and a half to four minutes, depending on age. Add three minutes for each outdoor task and two for the start and the treasure. Five cards take about 15 to 25 minutes, seven about 20 to 30, nine about 30 to 45.
 
-### Does it work indoors?
-Yes. Choose indoors, outdoors or both, and tap only hiding places you actually have.
+### Can I include my own objects?
+Yes. You choose beforehand what is in the game, such as a coin, flashlight, magnifying glass or wooden spoon, and add things of your own. You can set the hiding place for each object. A magnifying glass brings a riddle with tiny pictures or letters, a mirror brings mirror writing, a ball brings an outdoor task.
 
-### Can I play the same set again?
-“Shuffle again” creates different puzzles in a different order. The story stays the same.
+### Does it work in an apartment?
+All hiding places can be indoors. For the outdoor task you step outside for a moment. If it does not suit your place, a spare task is included.
+
+### How many children can join in?
+Up to twelve in one team. The team sheet has room for all names, and every child gets a pass of their own.
 
 ### What is the password?
-Every card carries one letter. Together they spell the password the children say at the treasure. That way every card counts.
+Every card has one letter. Together they make the password the children say at the treasure. That way every card counts.
 
 ### What if the children get stuck?
-The original includes a sheet for the grown-ups with a hint and the answer for every puzzle.
+The set includes a sheet for the game leader with a hint and the answer for every riddle.
 
-### Is there one for Easter and Halloween?
-Yes. The Easter adventure leads to the Easter nest instead of the treasure chest. For Halloween, take the adventure with the shy ghost.
+### Can I play the same set again?
+“Shuffle again” creates different riddles in a different order. The story stays the same.
 
 ### Can I add my own picture?
-Yes. For example a photo of the birthday child on the cover, invitation and certificate. Or a picture of the present on the treasure note, if the hunt leads to the birthday present. The picture never leaves your device. Only use pictures you have the rights to.
-
-### What do I need?
-A printer, paper, scissors and pens. Some cards need a small mirror. You choose the treasure yourself.
+Yes. For example a photo of the birthday child on the cover, invitation and certificate. Or a picture of the present on the treasure note. The picture never leaves your device. Only use pictures you have the rights to.
 
 ### What should I watch out for?
-The treasure hunt is meant for children aged 5 and up. An adult stays with them. Do not hide anything near a stove, power sockets, water, a road or places that tempt children to climb.
+An adult stays with the children. Do not hide anything near a stove, power sockets, water, a road or in places that tempt children to climb. Coins and other small parts are not suitable for children under three.
 
-### Why can’t I see every card?
-The first two cards, the cover, the invitation, the badges and the certificate are free to view. The other stories, the hints and the answers come with the original.
+### Why do some sheets have a lock?
+These sheets contain the hiding places, the answers and the remaining cards. They belong to the purchased set. You can see everything else for free beforehand.
 
 ## Languages
 - English: https://nameyourframe.github.io/hideandquest/
