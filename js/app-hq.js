@@ -11,12 +11,13 @@
     document.querySelectorAll('[data-min]').forEach(e => { const m = +e.dataset.min; e.textContent = f.minz.replace('{z}', gemacht && genug && m === n ? HQ.plane(a, alle[a.sprache]).minuten : HQ.minuten(m, a.alter, m > 7 ? 2 : 1)); });
     document.querySelectorAll('[data-alle]').forEach(b => { const K = [...document.querySelectorAll(`[data-gruppe=${b.dataset.alle}] input`)]; b.textContent = K.every(k => k.checked) ? f.keine : f.alle; });
     const ds = $('#dingstand'); ds.hidden = !zuviel; ds.textContent = zuviel ? f.ding_max.replace('{k}', n).replace('{n}', n - 1) : '';
-    const m = $('#ortstand'); m.className = 'meldung' + (genug ? '' : ' warnt'); m.textContent = genug ? (gemacht ? '' : f.bereit) : zahl ? f.zuwenig.replace('{n}', n - zahl) : f.erst.replace('{n}', n); $('#machen').disabled = !genug; $('#machen').hidden = gemacht && genug; $('#neumischen').hidden = !(gemacht && genug);
+    const m = $('#ortstand'); m.className = 'meldung' + (genug ? '' : ' warnt'); m.textContent = genug ? (gemacht ? '' : f.bereit) : zahl ? f.zuwenig.replace('{n}', n - zahl) : f.erst.replace('{n}', n); $('#neumischen').hidden = !(gemacht && genug);
     const V = FREI.an ? voll[a.sprache] : null; if (FREI.an && !V) { lade(a.sprache).then(() => zeigen(halten)); return; } vorschau(HQ.seiten(a, alle[a.sprache], V ? { ...V } : null, { schutz: true, nurRahmen: !(gemacht && genug) }).seiten, halten); };
   const lade = async l => { voll[l] = voll[l] || await FREI.daten('daten/' + l + '.bin'); return voll[l]; };
   const spaet = warte(() => zeigen()); $('.famform').addEventListener('input', spaet); $('.famform').addEventListener('change', spaet);
   document.querySelectorAll('[data-alle]').forEach(b => { b.onclick = () => { const K = [...document.querySelectorAll(`[data-gruppe=${b.dataset.alle}] input`)], an = !K.every(k => k.checked); K.forEach(k => { k.checked = an; }); zeigen(); }; });
-  $('#machen').onclick = () => { gemacht = true; zeigen(); FAM.geheZu('karte1'); if (matchMedia('(max-width:1000px)').matches) { const k = $('[data-teilknopf=schau]'); if (k) k.click(); } }; $('#neumischen').onclick = () => { keim = 1 + Math.floor(Math.random() * 1e9); zeigen(); FAM.geheZu('karte1'); };
+  // Sind genug Verstecke gewählt, entstehen die Rätsel beim Weitergehen
+  FAM.vorSchritt = von => { zeigen(); if (von === 'orte' && !gemacht && lies().orte.length >= HQ.STATIONEN[lies().dauer]) { gemacht = true; zeigen(); FAM.geheZu('karte1'); } }; $('#neumischen').onclick = () => { keim = 1 + Math.floor(Math.random() * 1e9); zeigen(); FAM.geheZu('karte1'); };
   document.querySelectorAll('a[data-thema]').forEach(e => e.addEventListener('click', () => { $(`[name=thema][value=${e.dataset.thema}]`).checked = true; $(`[name=alter][value="${e.dataset.alter}"]`).checked = true; zeigen(false); }));
   FAM.bildwahl(b => { bild = b; zeigen(); });
   FAM.beiFrei = async () => { await lade(lies().sprache); zeigen(); };
