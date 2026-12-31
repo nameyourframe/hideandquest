@@ -1,6 +1,6 @@
 # HideAndQuest
 
-> Design your own treasure hunt for children and teens aged 5 to 15: enter their age, your hiding places and your own objects, and print matching riddles as a PDF. Free preview.
+> Design your own treasure hunt for children aged 5 to 12: enter their age, your hiding places and your own objects, and print matching riddles as a PDF. Free preview.
 
 - Choose age and adventure: Nine adventures at four age levels. Title, story and riddles suit the age.
 - Enter hiding places and objects: A coin in the watering can, the flashlight in the backpack: your details turn into matching riddles.
@@ -17,7 +17,7 @@ Orders are not open yet. Designing and the preview are free.
 Everyone plays together as one team. You solve card after card, collect the finds and discover the treasure at the end. There are no losers, and nobody is out.
 
 ### What age is the treasure hunt for?
-There are four levels: 5 to 6, 7 to 8, 9 to 11 and 12 to 15. The youngest solve picture riddles without reading. From 7 there are letters and simple sums, from 9 secret codes, coordinates and logic, from 12 binary numbers and keypad codes. From 9 each adventure tells its own, more gripping story.
+For children aged 5 to 12, and it works best at primary school age. There are four levels: 5 to 6, 7 to 8, 9 to 10 and 11 to 12. The youngest solve picture riddles without reading. From 7 there are letters and simple sums, from 9 secret codes, coordinates and logic, from 11 binary numbers and keypad codes. From 9 each adventure tells its own, more gripping story. Teens aged 13 and over usually find a treasure hunt too childish.
 
 ### How long does it take?
 We count the time per card: reading, solving and searching take about two and a half to four minutes, depending on age. Add three minutes for each outdoor task and two for the start and the treasure. Five cards take about 15 to 25 minutes, seven about 20 to 30, nine about 30 to 45.

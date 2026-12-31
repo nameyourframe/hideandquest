@@ -231,7 +231,7 @@
       return null;
     }
   };
-  // Welche Rätsel zu welchem Alter gehören. Stufe 0 = 5 bis 6, 1 = 7 bis 8, 2 = 9 bis 11, 3 = 12 bis 15 Jahre. Spiegel, Lupe und Streifen kommen nur mit dem passenden Gegenstand
+  // Welche Rätsel zu welchem Alter gehören. Stufe 0 = 5 bis 6, 1 = 7 bis 8, 2 = 9 bis 10, 3 = 11 bis 12 Jahre. Spiegel, Lupe und Streifen kommen nur mit dem passenden Gegenstand
   HQ.PLAN = [['wege', 'zaehlen', 'labyrinth', 'einzel', 'schatten', 'reihe', 'gross', 'pfeile'], ['geheim', 'gitter', 'labyrinth', 'salat', 'rechnen', 'abc', 'pfeile', 'schnecke', 'schatten'], ['caesar', 'gitter', 'koordinaten', 'logik', 'morse', 'labyrinth', 'rechnen', 'geheim', 'winkel', 'flaggen', 'schnecke', 'tasten'], ['caesar', 'binaer', 'tasten', 'logik', 'morse', 'winkel', 'flaggen', 'gitter', 'labyrinth', 'schnecke', 'koordinaten']];
   HQ.R = R; HQ.zufall = zufall; HQ.eng = eng; HQ.esc = esc; HQ.txt = txt; HQ.feld = feld; HQ.RB = BR; HQ.RH = HO;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2,7 +2,7 @@
 (function (W) {
   'use strict';
   const HQ = W.HQ = W.HQ || {}, S = '#1b1a1f', G = '#ffcf1a', { txt, feld, esc } = HQ, bild = (...a) => HQ.bild(...a);
-  const MASS = { a4: [210, 297], letter: [215.9, 279.4] }, STATIONEN = { 5: 5, 7: 7, 9: 9 }, WAHL = { 5: [0, 1, 3, 5, 8], 7: [0, 1, 2, 3, 5, 7, 8], 9: [0, 1, 2, 3, 4, 5, 6, 7, 8] }, ALTER = ['5–6', '7–8', '9–11', '12–15'];
+  const MASS = { a4: [210, 297], letter: [215.9, 279.4] }, STATIONEN = { 5: 5, 7: 7, 9: 9 }, WAHL = { 5: [0, 1, 3, 5, 8], 7: [0, 1, 2, 3, 5, 7, 8], 9: [0, 1, 2, 3, 4, 5, 6, 7, 8] }, ALTER = ['5–6', '7–8', '9–10', '11–12'];
   // Breite eines Textes in Figtree, geschätzt je Zeichen (Anteil der Schriftgröße)
   const breite = (t, gr, fett) => { let s = 0; for (const c of t) s += /[ilI.,:;!'’|j¡]/.test(c) ? .27 : /[tfr ()\-]/.test(c) ? .36 : /[mwMW]/.test(c) ? .86 : /[A-ZÄÖÜÉÈÀ]/.test(c) ? .68 : .565; return s * gr * (fett ? 1.05 : 1); };
   const umbruch = (t, b, gr, fett) => { const aus = []; let z = ''; for (const w of t.split(' ')) { if (z && breite(z + ' ' + w, gr, fett) > b) { aus.push(z); z = w; } else z = z ? z + ' ' + w : w; } aus.push(z); return aus; };
