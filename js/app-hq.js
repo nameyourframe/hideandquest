@@ -20,5 +20,5 @@
   document.querySelectorAll('a[data-thema]').forEach(e => e.addEventListener('click', () => { $(`[name=thema][value=${e.dataset.thema}]`).checked = true; $(`[name=alter][value="${e.dataset.alter}"]`).checked = true; zeigen(false); }));
   FAM.bildwahl(b => { bild = b; zeigen(); });
   FAM.beiFrei = async () => { await lade(lies().sprache); zeigen(); };
-  FAM.hole = async () => { const a = lies(); if (a.orte.length < HQ.STATIONEN[a.dauer]) throw Error('Verstecke'); if (!gemacht) { gemacht = true; zeigen(); } await FAM.datei(); };
+  FAM.hole = async () => { const a = lies(); if (a.orte.length < HQ.STATIONEN[a.dauer]) { const x = Error('Verstecke'); x.hinweis = f.zuwenig.replace('{n}', HQ.STATIONEN[a.dauer] - a.orte.length); throw x; }; if (!gemacht) { gemacht = true; zeigen(); } await FAM.datei(); };
   FAM.beiStart = () => zeigen(false); FAM.lies = lies; })();
